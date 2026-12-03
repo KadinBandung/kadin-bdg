@@ -1,0 +1,35 @@
+name: Sync to Graha KADIN Fork
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  sync:
+    if: github.repository == 'Syd-max/kadin-bdg'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Push main branch to Graha KADIN fork
+        env:
+          GRAHA_FORK_REPO: ${{ vars.GRAHA_FORK_REPO }}
+          GRAHA_SYNC_TOKEN: ${{ secrets.GRAHA_SYNC_TOKEN }}
+        run: |
+          if [ -z "$GRAHA_FORK_REPO" ] || [ -z "$GRAHA_SYNC_TOKEN" ]; then
+            echo "Missing vars.GRAHA_FORK_REPO or secrets.GRAHA_SYNC_TOKEN in Syd-max/kadin-bdg Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+          if ! [[ "$GRAHA_FORK_REPO" =~ ^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$ ]]; then
+            echo "Invalid GRAHA_FORK_REPO format. Expected owner/repo."
+            exit 1
+          fi
+
+          git push --force "https://x-access-token:${GRAHA_SYNC_TOKEN}@github.com/${GRAHA_FORK_REPO}.git" "HEAD:refs/heads/main"
