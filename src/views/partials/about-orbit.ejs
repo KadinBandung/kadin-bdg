@@ -1,0 +1,123 @@
+<section class="about-directions" aria-label="<%= t.info.workDirection %>">
+  <div class="about-orbit" data-reveal data-orbit-stage>
+    <svg class="about-routes about-routes--wide" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+      <g class="route-base">
+        <path data-route="1" pathLength="1" d="M500 210C451 211 467 57 383 60 315 63 302 90 230 90"/>
+        <path data-route="2" pathLength="1" d="M500 210C562 201 571 107 635 117 694 126 702 120 770 120"/>
+        <path data-route="3" pathLength="1" d="M500 210C456 259 458 371 389 367 319 364 304 330 230 330"/>
+        <path data-route="4" pathLength="1" d="M500 210C562 222 565 333 638 321 691 312 720 300 770 300"/>
+      </g>
+      <g class="route-flow">
+        <path class="route-pulse" data-pulse="1" pathLength="1" d="M500 210C451 211 467 57 383 60 315 63 302 90 230 90"/>
+        <path class="route-pulse" data-pulse="2" pathLength="1" d="M500 210C562 201 571 107 635 117 694 126 702 120 770 120"/>
+        <path class="route-pulse" data-pulse="3" pathLength="1" d="M500 210C456 259 458 371 389 367 319 364 304 330 230 330"/>
+        <path class="route-pulse" data-pulse="4" pathLength="1" d="M500 210C562 222 565 333 638 321 691 312 720 300 770 300"/>
+      </g>
+    </svg>
+    <svg class="about-routes about-routes--tall" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+      <g class="route-base">
+        <path data-route="1" pathLength="1" d="M200 150C164 143 64 84 79 49 86 32 100 22 100 0"/>
+        <path data-route="2" pathLength="1" d="M200 150C235 113 328 102 322 55 319 36 300 27 300 0"/>
+        <path data-route="3" pathLength="1" d="M200 150C137 179 61 204 79 248 84 269 100 278 100 300"/>
+        <path data-route="4" pathLength="1" d="M200 150C248 162 339 215 323 250 314 272 300 280 300 300"/>
+      </g>
+      <g class="route-flow">
+        <path class="route-pulse" data-pulse="1" pathLength="1" d="M200 150C164 143 64 84 79 49 86 32 100 22 100 0"/>
+        <path class="route-pulse" data-pulse="2" pathLength="1" d="M200 150C235 113 328 102 322 55 319 36 300 27 300 0"/>
+        <path class="route-pulse" data-pulse="3" pathLength="1" d="M200 150C137 179 61 204 79 248 84 269 100 278 100 300"/>
+        <path class="route-pulse" data-pulse="4" pathLength="1" d="M200 150C248 162 339 215 323 250 314 272 300 280 300 300"/>
+      </g>
+    </svg>
+
+    <div class="about-globe">
+      <svg class="about-globe-art" viewBox="0 0 460 460" fill="none" aria-hidden="true">
+        <defs>
+          <radialGradient id="about-ocean" cx=".34" cy=".24" r=".78">
+            <stop offset="0%" stop-color="var(--blue-ink)"/>
+            <stop offset="48%" stop-color="var(--panel)"/>
+            <stop offset="100%" stop-color="var(--deep)"/>
+          </radialGradient>
+          <radialGradient id="about-shine" cx=".3" cy=".22" r=".55">
+            <stop offset="0%" stop-color="var(--blue)" stop-opacity=".28"/>
+            <stop offset="100%" stop-color="var(--blue)" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="about-earth">
+            <circle cx="230" cy="230" r="196"/>
+          </clipPath>
+        </defs>
+        <!-- Outer telemetry azimuth compass ring -->
+        <circle class="globe-ring-spin" cx="230" cy="230" r="222" stroke="var(--blue-ink)" stroke-opacity=".24" stroke-width="1.2" stroke-dasharray="4 8"/>
+        <!-- Tilted Kepler orbit track + satellite beacons -->
+        <ellipse cx="230" cy="230" rx="236" ry="126" transform="rotate(-24 230 230)" stroke="var(--blue-ink)" stroke-opacity=".35" stroke-width="1.3"/>
+        <circle cx="230" cy="230" r="205" stroke="var(--blue)" stroke-opacity=".24" stroke-width="1"/>
+        <!-- Earth ocean core -->
+        <circle cx="230" cy="230" r="196" fill="url(#about-ocean)"/>
+        <g clip-path="url(#about-earth)">
+          <path class="globe-landmass" fill="var(--sky)" fill-opacity=".42" d="M64 119l17-23 32-8 16-23 39-8 19-12 32 8 22-15 37 8 24-7 26 12 24 16 21 7 26 27-3 19-16-3-18-12-11 6 6 17-13 10-16-19-14 6-15 26-24 4-1 21-16 21-14-13 5-21-17-12-13 8-10 19-14 3-13-26-16-11-13-18-29 4-16-10-20 3-15-19-25 2zm240 215 19 1 11 12 11-3 17 15 13 2 2 22-16 7-9 13-23-10-14 5-14-7-24 3-5-19 15-14 2-15zm90 44 8-10 4 5-5 16-11 9-4-5z"/>
+          <g class="globe-grid" stroke="var(--blue)" stroke-opacity=".32" stroke-width="1">
+            <ellipse cx="230" cy="230" rx="68" ry="196" transform="rotate(13 230 230)"/>
+            <ellipse cx="230" cy="230" rx="140" ry="196" transform="rotate(13 230 230)"/>
+            <path d="M230 34v392M34 230h392M68 118q162 73 324 0M39 171q191 64 382 0M39 289q191-64 382 0M68 342q162-73 324 0" transform="rotate(13 230 230)"/>
+          </g>
+          <circle cx="230" cy="230" r="196" fill="url(#about-shine)"/>
+        </g>
+        <circle cx="230" cy="230" r="195.5" stroke="var(--blue)" stroke-opacity=".55" stroke-width="1.2"/>
+        <!-- Front arc + orbiting gold/sky satellite nodes -->
+        <path d="M22 330a236 126 -24 0 0 416 -200" stroke="var(--sky)" stroke-opacity=".56" stroke-width="1.6" stroke-linecap="round"/>
+        <circle class="globe-sat globe-sat--gold" cx="412" cy="146" r="4.5" fill="var(--gold)"/>
+        <circle class="globe-sat globe-sat--blue" cx="56" cy="316" r="3.8" fill="var(--blue)"/>
+      </svg>
+
+      <div class="about-video" data-video-player data-embed-src="<%= profileEmbed?.src ?? '' %>" data-embed-title="<%= t.hero.profileMediaTitle %>">
+        <img src="/assets/media/graha-kadin.webp" width="864" height="1152" alt="" loading="lazy">
+        <% if (profileEmbed) { %>
+          <button type="button" class="about-video-trigger" data-play-inline aria-label="<%= t.info.playVideo %>">
+            <span class="about-play-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9 5.5v13l10-6.5z"/></svg>
+            </span>
+          </button>
+        <% } %>
+      </div>
+    </div>
+
+    <% t.leadership.pillars.forEach((pillar, index) => { %>
+      <a class="about-node about-node--<%= index + 1 %>" href="/berita/arah-kerja-kadin-kota-bandung" data-bento-card data-spoke="<%= index + 1 %>">
+        <span class="about-node-pin" aria-hidden="true">
+          <% if (index === 0) { %>
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+              <path d="M14 9.5V14.5M14 14.5L8.5 19M14 14.5L19.5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="14" cy="7" r="3" fill="var(--pin-fill, var(--blue))" stroke="currentColor" stroke-width="1.65"/>
+              <circle cx="7.5" cy="20" r="2.7" fill="var(--pin-dot, var(--surface))" stroke="currentColor" stroke-width="1.65"/>
+              <circle cx="20.5" cy="20" r="2.7" fill="var(--pin-dot, var(--surface))" stroke="currentColor" stroke-width="1.65"/>
+            </svg>
+          <% } else if (index === 1) { %>
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+              <rect x="4.5" y="17.5" width="4" height="6" rx="1" fill="var(--pin-fill, var(--sky))" stroke="currentColor" stroke-width="1.45"/>
+              <rect x="11.5" y="13.5" width="4" height="10" rx="1" fill="var(--pin-fill, var(--sky))" stroke="currentColor" stroke-width="1.45"/>
+              <rect x="18.5" y="9.5" width="4" height="14" rx="1" fill="var(--pin-fill, var(--sky))" stroke="currentColor" stroke-width="1.45"/>
+              <path d="M5 12L12.5 7.5L16.5 9.5L23.5 4.5M23.5 4.5H19M23.5 4.5V8.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          <% } else if (index === 2) { %>
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+              <rect x="4.5" y="7" width="19" height="13" rx="2.4" fill="var(--pin-fill, color-mix(in srgb, var(--gold) 35%, transparent))" stroke="currentColor" stroke-width="1.7"/>
+              <path d="M9.5 23H18.5M14 20V23" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M9.5 14L12.4 11.4L15 13.6L18.5 10.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="18.5" cy="10.6" r="1.4" fill="currentColor"/>
+            </svg>
+          <% } else { %>
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+              <path d="M14 3.5V5.5M6.8 6.8L8.2 8.2M21.2 6.8L19.8 8.2" stroke="var(--pin-ray, var(--blue))" stroke-width="1.7" stroke-linecap="round"/>
+              <path d="M14 8C10.7 8 8.2 10.5 8.2 13.7C8.2 15.7 9.2 17.5 10.8 18.5V20.4C10.8 21 11.3 21.5 11.9 21.5H16.1C16.7 21.5 17.2 21 17.2 20.4V18.5C18.8 17.5 19.8 15.7 19.8 13.7C19.8 10.5 17.3 8 14 8Z" fill="var(--pin-fill, color-mix(in srgb, var(--gold) 28%, transparent))" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M11.8 23.8H16.2" stroke="var(--pin-ray, var(--blue))" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          <% } %>
+        </span>
+        <div class="about-node-copy">
+          <span class="about-node-step">0<%= index + 1 %></span>
+          <h4><%= pillar.name %></h4>
+          <p><%= pillar.note %></p>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+</section>

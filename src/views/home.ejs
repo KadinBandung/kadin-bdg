@@ -1,0 +1,353 @@
+<%- include('partials/head') %>
+<main id="isi">
+  <div class="hero-stage" data-scroll-scene="hero">
+    <section class="hero scene" data-chapter="01" data-chapter-name="<%= t.nav.home %>" aria-labelledby="hero-title">
+      <div class="ornament-shield" aria-hidden="true">
+        <svg viewBox="0 0 180 220" fill="none">
+          <path d="M22 24H158V118C158 164 124 196 90 206C56 196 22 164 22 118V24Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M22 86L56 64H124L158 86" stroke="var(--blue-ink)" stroke-width="2.2"/>
+          <path d="M22 104H44V94H58V104H76V94H90V104H104V94H122V104H136V94H158" stroke="currentColor" stroke-width="2"/>
+          <path d="M28 130Q44 122 60 130T92 130T124 130T152 130" stroke="var(--blue-ink)" stroke-width="2"/>
+          <path d="M34 150Q48 142 64 150T96 150T128 150T146 150" stroke="var(--blue-ink)" stroke-width="2"/>
+          <path d="M46 170Q60 163 74 170T104 170T134 170" stroke="var(--blue-ink)" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="shell hero-shell">
+        <div class="hero-eyebrow-row">
+          <p class="eyebrow"><%= t.hero.eyebrow %></p>
+          <span class="folio-tag"><%= t.hero.location %></span>
+        </div>
+
+        <div class="hero-canvas">
+          <div class="hero-left">
+            <div class="hero-masthead">
+              <h1 id="hero-title">
+                <span class="line-mask"><span class="line-inner"><%= t.hero.titleLine1 %></span></span>
+                <span class="line-mask"><span class="line-inner line-inner--delay"><em><%= t.hero.titleLine2 %> <span data-rough="underline"><%= t.hero.titleAccent %></span></em></span></span>
+              </h1>
+            </div>
+
+            <div class="hero-copy">
+              <div class="datum-rule" aria-hidden="true"></div>
+              <p class="hero-intro"><%= t.hero.intro %></p>
+              <div class="actions">
+                <a class="button button--primary" href="/daftar"><%= t.joinCta %></a>
+              </div>
+            </div>
+          </div>
+
+          <figure class="graha graha--triptych" data-parallax="graha">
+            <div class="hero-horizon-silhouette" aria-hidden="true">
+              <svg viewBox="0 0 640 320" fill="none" preserveAspectRatio="xMidYMax meet">
+                <defs>
+                  <linearGradient id="bandungRidgeMist" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--blue-ink)" stop-opacity="0.095"/>
+                    <stop offset="72%" stop-color="var(--blue-ink)" stop-opacity="0.045"/>
+                    <stop offset="100%" stop-color="var(--blue-ink)" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="bandungForeMist" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--ink)" stop-opacity="0.055"/>
+                    <stop offset="100%" stop-color="var(--ink)" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="bandungCityMist" gradientUnits="userSpaceOnUse" x1="0" y1="76" x2="0" y2="236">
+                    <stop stop-color="var(--panel)" stop-opacity="0.24"/>
+                    <stop offset="0.57" stop-color="var(--panel)" stop-opacity="0.15"/>
+                    <stop offset="1" stop-color="var(--panel)" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="bandungCityEdgeFade" gradientUnits="userSpaceOnUse" x1="39" x2="624">
+                    <stop stop-color="white" stop-opacity="0"/>
+                    <stop offset="0.11" stop-color="white"/>
+                    <stop offset="0.89" stop-color="white"/>
+                    <stop offset="1" stop-color="white" stop-opacity="0"/>
+                  </linearGradient>
+                  <mask id="bandungCityEdges" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="320">
+                    <rect width="640" height="320" fill="url(#bandungCityEdgeFade)"/>
+                  </mask>
+                </defs>
+                <g transform="translate(0 55)">
+                  <circle cx="320" cy="112" r="88" fill="var(--gold)" fill-opacity="0.075"/>
+                  <path d="M18 225C92 225 148 164 218 148C254 140 278 118 302 117H338C362 118 386 140 422 148C492 164 548 225 622 225Z" fill="url(#bandungRidgeMist)"/>
+                  <path d="M0 232C84 232 132 184 220 176C288 170 352 170 420 176C508 184 556 232 640 232Z" fill="url(#bandungForeMist)"/>
+                </g>
+                <g fill="url(#bandungCityMist)" mask="url(#bandungCityEdges)">
+                  <path d="M39 174h19v-15h16v-6h28v21h50v-29h18v-7h24v18h21v-12h20v-7h16v15h29v84H39Z"/>
+                  <path d="M96 188v-5h9v-5h9v-58h6v58h6v-62h7v62h7v-57h5v57h10v5h8v5Z"/>
+                  <path d="M119 120c-8-5-10-14-7-24 1 7 4 10 7 11-5-13 2-25 11-35-4 10-1 16 2 21 1-8 6-13 12-16-4 7-4 12-1 18 2 5 2 10-1 16 4-2 6-5 8-9 0 8-3 15-10 18Z"/>
+                  <path d="M372 173h24v-24h15v-11h22v22h29v-9h16v32h69v-19h23v-18h17v8h19v23h18v59H372Z"/>
+                  <path d="M443 158h158v4H443zm74-49h5l3 53h-10zm-37 53h4v30h-4zm83 0h4v28h-4z"/>
+                  <path d="M519 113l-68 45m68-39-55 39m56-32-43 32m43-26-30 26m30-19-17 19m18-45 72 45m-72-39 59 39m-58-32 45 32m-45-26 32 26m-31-19 18 19" stroke="var(--panel)" stroke-opacity="0.18" stroke-width="1.4" fill="none"/>
+                </g>
+              </svg>
+            </div>
+            <div class="graha-triptych" role="group" aria-label="<%= t.hero.triptychAria %>">
+              <div class="tusuk-sate-spire" aria-hidden="true">
+                <svg viewBox="0 0 36 84" width="26" height="60" fill="none">
+                  <line x1="18" y1="3" x2="18" y2="74" stroke="currentColor" stroke-width="2.1"/>
+                  <circle cx="18" cy="11" r="2.7" fill="currentColor"/>
+                  <circle cx="18" cy="19.5" r="2.7" fill="currentColor"/>
+                  <circle cx="18" cy="28" r="2.7" fill="currentColor"/>
+                  <circle cx="18" cy="36.5" r="2.7" fill="currentColor"/>
+                  <circle cx="18" cy="45" r="2.7" fill="currentColor"/>
+                  <circle cx="18" cy="53.5" r="2.7" fill="currentColor"/>
+                  <path d="M12 69H24L27 76H9L12 69Z" fill="currentColor"/>
+                  <path d="M5 78H31" stroke="currentColor" stroke-width="2.4"/>
+                </svg>
+              </div>
+              <div class="triptych-bay triptych-bay--1">
+                <img src="/assets/media/hero-bay-1.webp" width="1024" height="1024" alt="<%= t.hero.triptychAlt[0] %>">
+              </div>
+              <div class="triptych-bay triptych-bay--2">
+                <img src="/assets/media/hero-bay-3.webp" width="1024" height="1024" alt="<%= t.hero.triptychAlt[1] %>" fetchpriority="high">
+              </div>
+              <div class="triptych-bay triptych-bay--3">
+                <img src="/assets/media/hero-bay-2.webp" width="1024" height="1024" alt="<%= t.hero.triptychAlt[2] %>">
+              </div>
+              <div class="gedung-sate-plinth" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <div class="graha-shapes" aria-hidden="true"><span></span><span></span><span></span></div>
+          </figure>
+        </div>
+      </div>
+      <%- include('partials/scene-seam', { variant: 'hero-about' }) %>
+    </section>
+  </div>
+
+  <% const profileEmbed = embed(profileVideo); %>
+  <section class="about scene" id="tentang" data-chapter="02" data-chapter-name="<%= t.nav.about %>" data-scroll-scene="about" aria-labelledby="about-title">
+    <div class="shell about-shell">
+      <header class="about-header" data-reveal>
+        <h2 id="about-title">
+          <span class="line-mask"><span class="line-inner"><%= t.info.aboutHeadingMain %> <em><%= t.info.aboutHeadingEm %></em></span></span>
+        </h2>
+        <p><%= t.info.aboutLede %></p>
+      </header>
+      <%- include('partials/about-orbit', { profileEmbed }) %>
+    </div>
+    <%- include('partials/scene-seam', { variant: 'about-leadership' }) %>
+  </section>
+
+  <section class="leadership scene" id="kepengurusan" data-chapter="03" data-chapter-name="<%= t.nav.leadership %>" data-scroll-scene="leadership" aria-labelledby="leadership-title">
+    <% const hasHerwinPortrait = chair?.name.trim().toLowerCase() === 'herwin muchtar'; %>
+    <div class="shell leadership-shell">
+      <div class="leadership-head">
+        <h2 id="leadership-title" data-reveal>
+          <span class="line-mask"><span class="line-inner"><%= t.leadership.title %></span></span>
+        </h2>
+      </div>
+
+      <div class="leadership-bento" data-reveal>
+        <section class="leadership-directory" aria-label="<%= t.leadership.rosterTitle %>">
+          <p class="leadership-role-chip">
+            <span><%= chair ? chair.title : t.leadership.chairTitle %></span>
+          </p>
+          <% if (chair) { %>
+            <div class="leadership-name">
+              <strong><%= chair.name %></strong>
+            </div>
+          <% } %>
+          <p class="leadership-org-note"><%= t.hero.eyebrow %></p>
+          <div class="leadership-meta-row">
+            <% if (period) { %>
+              <p class="leadership-term"><span><%= t.leadership.termPrefix %></span><strong><span data-rough="underline"><%= period.start_year %>–<%= period.end_year %></span></strong></p>
+            <% } %>
+            <% const socialProfiles = Object.values(groups).flat().filter((person) => person.instagram); %>
+            <% if (socialProfiles.length) { %>
+              <div class="leadership-social-list">
+                <% socialProfiles.forEach((person) => { %>
+                  <a class="leadership-social-pill" href="<%= person.instagram %>" target="_blank" rel="noopener" aria-label="<%= person.title === t.leadership.chairTitle ? t.leadership.chairIg : `${person.name} Instagram` %>">
+                    <svg class="social-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+                      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="2"/>
+                      <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/>
+                      <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+                    </svg>
+                    <span>Instagram</span>
+                  </a>
+                <% }) %>
+              </div>
+            <% } %>
+          </div>
+        </section>
+
+        <div class="leadership-board<%= hasHerwinPortrait ? ' has-portrait' : '' %>">
+          <svg class="leadership-directory-art" viewBox="0 0 254 247" fill="none" aria-hidden="true">
+            <path d="M23 28H225V117C225 173 179 218 124 234 69 218 23 173 23 117Z" stroke="currentColor" stroke-width="1.25"/>
+            <path d="M33 39H215V118C215 165 179 205 124 223 69 205 33 165 33 118Z" stroke="currentColor" stroke-width="1"/>
+            <path d="M33 106 76 77H172l43 29" stroke="var(--sky)" stroke-width="1.5"/>
+            <path d="M33 123h24v-8h15v8h19v-8h15v8h19v-8h15v8h19v-8h15v8h19v-8h15v8h7" stroke="var(--gold)" stroke-width="1.4"/>
+            <path d="M42 150q19-10 38 0t38 0 38 0 38 0m-142 19q18-9 36 0t36 0 36 0 36 0m-126 19q17-8 34 0t34 0 34 0" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+          <div class="ornament-vessel" aria-hidden="true">
+            <svg viewBox="0 0 180 120" fill="none">
+              <path d="M90 12V68M90 14H106L102 22H90" stroke="var(--gold)" stroke-width="1.8"/>
+              <path d="M90 24L42 68H138L90 24Z" stroke="var(--gold)" stroke-width="1.6"/>
+              <path d="M90 24L66 68M90 24L114 68" stroke="var(--gold)" stroke-width="1.2"/>
+              <path d="M24 72C46 88 134 88 156 72L134 86H46L24 72Z" stroke="var(--gold)" stroke-width="1.8"/>
+              <path d="M20 96Q38 88 56 96T92 96T128 96T160 96" stroke="var(--blue)" stroke-width="1.6"/>
+              <path d="M32 106Q50 98 68 106T104 106T140 106" stroke="var(--blue)" stroke-width="1.4" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="leadership-photo">
+            <% if (hasHerwinPortrait) { %>
+              <img src="/assets/media/herwin-muchtar-nobg.png" width="1417" height="1142" alt="<%= chair.name %>" loading="lazy">
+            <% } else { %>
+              <img src="/assets/media/graha-kadin.webp" width="864" height="1152" alt="" loading="lazy">
+            <% } %>
+          </div>
+          <div class="leadership-stage-fade" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <%- include('partials/scene-seam', { variant: 'leadership-ribbon' }) %>
+  </section>
+
+  <div class="kinetic-ribbon" data-scroll-scene="ribbon" aria-hidden="true">
+    <div class="ribbon-track ribbon-track--forward">
+      <span><%= t.hero.motto %></span>
+      <% for (const item of t.leadership.ribbon) { %><span><%= item %></span><% } %>
+      <span><%= t.hero.motto %></span>
+      <% for (const item of t.leadership.ribbon.slice(0, 4)) { %><span><%= item %></span><% } %>
+    </div>
+    <%- include('partials/scene-seam', { variant: 'ribbon-join' }) %>
+  </div>
+
+  <section class="join scene" id="keanggotaan" data-chapter="04" data-chapter-name="<%= t.nav.membership %>" data-scroll-scene="join" aria-labelledby="join-title">
+    <div class="shell join-shell">
+      <div class="join-header">
+        <div class="join-header-copy">
+          <h2 id="join-title" data-reveal>
+            <span class="line-mask"><span class="line-inner"><%= t.join.title %></span></span>
+          </h2>
+          <p class="join-lead" data-reveal><%= t.join.lead %></p>
+        </div>
+        <a class="facade-control" href="/cek-pengajuan" aria-haspopup="dialog" data-member-check>
+          <%- include('partials/facade-mark', { icon: 'status' }) %>
+          <span><%= t.info.checkStatus %></span>
+        </a>
+      </div>
+
+      <div class="membership-flow">
+        <div class="membership-instructions">
+          <ol class="membership-steps" role="list">
+            <% for (const [index, step] of t.join.steps.entries()) { %>
+              <li>
+                <span class="membership-step-number" aria-hidden="true"><%= String(index + 1).padStart(2, '0') %></span>
+                <div>
+                  <strong><%= step.title %></strong>
+                  <p><%= step.desc %></p>
+                </div>
+              </li>
+            <% } %>
+          </ol>
+          <details class="join-guide">
+            <summary><span data-rough="bracket"><%= t.join.guideSummary %></span></summary>
+            <ol>
+              <% for (const step of t.join.guideItems) { %><li><%= step %></li><% } %>
+            </ol>
+          </details>
+        </div>
+
+        <div class="membership-packet" aria-hidden="true">
+          <div class="membership-folder">
+            <div class="membership-sheet">
+              <img src="/assets/media/lambang-kadin-nobg.png" width="359" height="366" alt="" decoding="async" loading="lazy">
+            </div>
+            <div class="membership-folder-cover"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <%- include('partials/scene-seam', { variant: 'join-news' }) %>
+  </section>
+
+  <% if (articles.length) { %>
+    <section class="journal scene" id="berita" data-chapter="05" data-chapter-name="<%= t.nav.news %>" data-scroll-scene="journal" aria-labelledby="news-title">
+      <div class="shell journal-shell">
+        <div class="section-heading" data-reveal>
+          <div>
+            <h2 id="news-title"><%= t.news.title %></h2>
+          </div>
+          <a class="facade-control" href="/berita">
+            <%- include('partials/facade-mark', { icon: 'news' }) %>
+            <span data-rough="underline"><%= t.news.allNews %></span>
+          </a>
+        </div>
+
+        <div class="journal-stage" data-news>
+          <div class="journal-feature" aria-live="polite" data-reveal>
+            <% articles.forEach((article, index) => { const external = embed(article.media_url); %>
+              <article class="story story--<%= article.featured_style %>" data-story="<%= index %>" <%= index ? 'hidden' : '' %>>
+                <div class="story-content">
+                  <div class="story-meta-row">
+                    <time datetime="<%= article.published_at %>"><%= date(article.published_at) %></time>
+                  </div>
+                  <h3><a href="/berita/<%= article.id %>"><%= article.title %></a></h3>
+                  <p class="story-excerpt"><%= article.excerpt %></p>
+                  <div class="actions">
+                    <a class="button button--primary" href="/berita/<%= article.id %>"><%= t.news.readArticle %></a>
+                    <%- include('partials/media', { external, buttonClass: 'button button--outline', mediaTitle: article.title, label: t.news.viewPost }) %>
+                  </div>
+                </div>
+                <div class="story-visual">
+                  <% if (article.cover_url) { %>
+                    <img class="story-cover" data-article-cover src="<%= article.cover_url %>" alt="<%= article.title %>" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+                  <% } else { %>
+                    <img class="story-fallback-photo" src="/assets/media/graha-kadin.webp" width="864" height="1152" alt="" loading="lazy">
+                    <div class="story-visual-wash" aria-hidden="true"></div>
+                    <div class="story-fold" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <% } %>
+                </div>
+              </article>
+            <% }) %>
+          </div>
+
+          <ul class="journal-list" data-reveal>
+            <% articles.forEach((article, index) => { %>
+              <li>
+                <button type="button" data-choose-story="<%= index %>" aria-pressed="<%= index === 0 %>">
+                  <span class="journal-item-meta">
+                    <time datetime="<%= article.published_at %>"><%= date(article.published_at) %></time>
+                  </span>
+                  <span class="journal-list-title"><%= article.title %></span>
+                </button>
+              </li>
+            <% }) %>
+          </ul>
+        </div>
+      </div>
+      <%- include('partials/scene-seam', { variant: 'news-contact' }) %>
+    </section>
+  <% } %>
+
+  <section class="contact-scene scene" id="kontak" data-chapter="06" data-chapter-name="<%= t.nav.contact %>" data-scroll-scene="contact" aria-labelledby="contact-title">
+    <div class="shell contact-shell">
+      <div class="contact-aperture" data-reveal>
+        <div class="contact-photo">
+          <img src="/assets/media/graha-kadin.webp" width="864" height="1152" alt="<%= t.contact.alt %>" loading="lazy">
+        </div>
+        <img class="contact-crest"
+          src="/assets/media/lambang-kadin-kontak-512.webp"
+          srcset="/assets/media/lambang-kadin-kontak-512.webp 512w, /assets/media/lambang-kadin-kontak-4k.webp 3764w"
+          sizes="(min-width: 82rem) 132px, (min-width: 60rem) 10vw, (min-width: 48rem) 96px, 72px"
+          width="512" height="522" alt="" loading="lazy" decoding="async">
+        <div class="contact-plaque">
+          <h2 id="contact-title"><%= t.contact.titleLine1 %><br><%= t.contact.titleLine2 %></h2>
+          <div class="actions">
+            <a class="button button--primary social-link" href="<%= instagram %>" target="_blank" rel="noopener"><svg class="social-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span><%= t.contact.ig %></span></a>
+            <a class="button button--outline contact-social-alt social-link" href="<%= instagramJabar %>" target="_blank" rel="noopener"><svg class="social-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span><%= t.contact.igJabar %></span></a>
+            <a class="button button--outline contact-social-alt social-link" href="<%= instagramIndo %>" target="_blank" rel="noopener"><svg class="social-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg><span><%= t.contact.igIndo %></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <%- include('partials/scene-seam', { variant: 'contact-footer' }) %>
+  </section>
+</main>
+<dialog class="member-check-dialog" id="member-check-dialog" aria-labelledby="member-check-title">
+  <div class="dialog-heading">
+    <h2 id="member-check-title"><%= t.info.checkStatus %></h2>
+    <form method="dialog"><button class="button button--outline" type="submit"><%= t.dialog.close %></button></form>
+  </div>
+  <%- include('partials/member-check-form', { email: '', error: '' }) %>
+</dialog>
+<%- include('partials/foot') %>

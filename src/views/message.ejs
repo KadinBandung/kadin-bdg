@@ -1,0 +1,17 @@
+<%- include('partials/head', { user: typeof user === 'undefined' ? null : user, path: typeof path === 'undefined' ? '' : path }) %>
+<%
+  const adminMessage = typeof adminPage !== 'undefined' && adminPage;
+  const ui = typeof t !== 'undefined' ? t : null;
+  const backLabel = ui ? ui.messages.backHome : 'Kembali ke Beranda';
+%>
+<main id="isi" class="shell inner-content">
+  <h1><%= title %></h1>
+  <p class="lede"><%= message %></p>
+  <% if (!adminMessage) { %>
+    <a class="facade-control facade-control--back" href="/">
+      <%- include('partials/facade-mark', { icon: 'back' }) %>
+      <span><%= backLabel %></span>
+    </a>
+  <% } %>
+</main>
+<%- include('partials/foot', { credit: typeof credit === 'undefined' ? false : credit, instagram: typeof instagram === 'undefined' ? 'https://www.instagram.com/kadin.kota.bandung/' : instagram, privacy: typeof privacy === 'undefined' ? 'https://kadin-kotabandung.org/kebijakan-privasi/' : privacy }) %>

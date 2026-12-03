@@ -1,0 +1,17 @@
+<% if (!listFragment) { %><%- include('../partials/head', { adminList: { heading: t.admin.postsTitle, searchLabel: t.admin.searchPosts, createPost: true } }) %><% } %>
+<main id="isi" class="shell inner-content admin-content admin-list-content">
+  <% if (!articles.length) { %>
+    <p class="admin-empty"><%= filters.search || filters.status ? t.admin.noMatches : t.admin.noPosts %></p>
+  <% } else { %>
+    <ul class="admin-list admin-list--news">
+      <% for (const article of articles) { %>
+        <li>
+          <a href="/admin/berita/<%= article.id %>"><%= article.title %></a>
+          <span class="admin-list-status" data-status="<%= article.published_at ? 'published' : 'draft' %>"><%= article.published_at ? t.admin.published : t.admin.draft %></span>
+          <% if (article.published_at) { %><time datetime="<%= article.published_at %>"><%= date(article.published_at) %></time><% } %>
+        </li>
+      <% } %>
+    </ul>
+  <% } %>
+</main>
+<% if (!listFragment) { %><%- include('../partials/foot') %><% } %>

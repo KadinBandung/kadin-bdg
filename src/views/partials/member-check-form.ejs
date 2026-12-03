@@ -1,0 +1,7 @@
+<form class="data-form member-check-form" method="post" action="/cek-pengajuan" data-check-unavailable="<%= t.forms.errors.checkUnavailable %>">
+  <p><%= t.forms.checkIntro %></p>
+  <p class="form-error" role="alert"<% if (!error) { %> hidden<% } %>><%= error %></p>
+  <label><%= t.forms.email %><input type="email" name="email" autocomplete="username" value="<%= email %>" required maxlength="254"></label>
+  <%- include('password-field', { name: 'password', label: t.forms.password, autocomplete: 'current-password', hint: null }) %>
+  <button class="button button--ink" type="submit"><%= t.forms.checkSubmit %></button>
+</form>

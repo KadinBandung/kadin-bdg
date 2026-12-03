@@ -1,0 +1,47 @@
+<%- include('partials/head') %>
+<main id="isi" class="shell inner-content form-page">
+  <div class="form-intro">
+    <p class="eyebrow"><%= t.join.eyebrow %></p>
+    <h1><span class="line-mask"><span class="line-inner"><%= t.forms.registerHeading %></span></span></h1>
+    <p class="section-description"><%= t.forms.registerIntro %></p>
+  </div>
+
+  <% const stepNames = [...t.forms.stepNames]; if (registrationTactlink) stepNames.splice(2, 0, 'TACTLINK'); %>
+  <form class="data-form" method="post" action="/daftar"<% if (registrationTactlink) { %> enctype="multipart/form-data"<% } %> data-register>
+    <div class="form-rail" aria-hidden="true"><span data-form-rail></span></div>
+    <ol class="form-progress<%= registrationTactlink ? ' form-progress--tactlink' : '' %>" aria-label="<%= t.forms.progressAria %>">
+      <% stepNames.forEach((label, index) => { %>
+        <li<% if (!index) { %> aria-current="step"<% } %>><span><%= label %></span></li>
+      <% }) %>
+    </ol>
+    <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+    <fieldset data-step="0">
+      <legend><%= t.forms.step1Legend %></legend>
+      <label><%= t.forms.typeLabel %> <select name="type" required><option value=""><%= t.forms.typePlaceholder %></option><% for (const type of types) { %><option value="<%= type %>" <%= type === values.type ? 'selected' : '' %>><%= t.forms.types[type] || type %></option><% } %></select></label>
+      <p class="form-hint"><%= t.forms.step1Hint %></p>
+    </fieldset>
+    <fieldset data-step="1">
+      <legend><%= t.forms.step2Legend %></legend>
+      <label><%= t.forms.fullName %><input name="fullName" autocomplete="name" required maxlength="120" value="<%= values.fullName ?? '' %>"></label>
+      <label><%= t.forms.phone %><input name="phone" type="tel" autocomplete="tel" required maxlength="26" value="<%= values.phone ?? '' %>"></label>
+      <label><%= t.forms.email %><input name="email" type="email" autocomplete="email" required maxlength="254" value="<%= values.email ?? '' %>"></label>
+      <%- include('partials/password-field', { name: 'password', label: t.forms.password, autocomplete: 'new-password', hint: t.forms.passwordHint }) %>
+      <%- include('partials/password-field', { name: 'confirmPassword', label: t.forms.confirmPassword, autocomplete: 'new-password', hint: null }) %>
+    </fieldset>
+    <% if (registrationTactlink) { %><%- include('partials/registration-tactlink-step') %><% } %>
+    <fieldset data-step="<%= stepNames.length - 1 %>">
+      <legend><%= t.forms.step3Legend %></legend>
+      <dl class="receipt" data-summary hidden><div><dt><%= t.forms.typeLabel %></dt><dd data-value="type"></dd><dd><button type="button" class="inline-button" data-change="0"><%= t.forms.change %></button></dd></div><div><dt><%= t.forms.fullName %></dt><dd data-value="fullName"></dd><dd><button type="button" class="inline-button" data-change="1"><%= t.forms.change %></button></dd></div><div><dt><%= t.forms.phone %></dt><dd data-value="phone"></dd></div><div><dt><%= t.forms.email %></dt><dd data-value="email"></dd></div></dl>
+      <label class="check"><input type="checkbox" name="consent" value="yes" required><span><%= t.forms.consentPrefix %> <a href="<%= privacy %>" target="_blank" rel="noopener"><%= t.footer.privacy %></a>.</span></label>
+    </fieldset>
+    <div class="actions form-actions">
+      <button class="facade-control facade-control--back" type="button" data-back hidden>
+        <%- include('partials/facade-mark', { icon: 'back' }) %>
+        <span><%= t.forms.back %></span>
+      </button>
+      <button class="button button--primary" type="button" data-next hidden><%= t.forms.next %></button>
+      <button class="button button--primary" type="submit"><%= t.forms.submitApp %></button>
+    </div>
+  </form>
+</main>
+<%- include('partials/foot') %>

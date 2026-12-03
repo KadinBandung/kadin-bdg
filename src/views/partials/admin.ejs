@@ -1,0 +1,32 @@
+<button type="button" class="admin-menu-toggle" aria-label="<%= t.nav.menu %> · <%= t.adminEyebrow %>" aria-haspopup="dialog" aria-controls="admin-navigation">
+  <svg class="admin-menu-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <rect x="2.8" y="2.8" width="5" height="5" rx="1"/>
+    <rect x="12.2" y="2.8" width="5" height="5" rx="1"/>
+    <rect x="2.8" y="12.2" width="5" height="5" rx="1"/>
+    <rect x="12.2" y="12.2" width="5" height="5" rx="1"/>
+  </svg>
+  <span><%= t.nav.menu %></span>
+</button>
+<dialog class="admin-drawer" id="admin-navigation" aria-labelledby="admin-navigation-title">
+  <div class="admin-drawer__heading">
+    <h2 id="admin-navigation-title"><%= t.adminEyebrow %></h2>
+    <form method="dialog">
+      <button class="admin-drawer__close" type="submit" aria-label="<%= t.dialog.close %>" autofocus>
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+      </button>
+    </form>
+  </div>
+  <nav class="admin-menu" aria-label="<%= t.adminEyebrow %>">
+    <% const currentPath = path.toLowerCase().replace(/\/+$/, ''); %>
+    <% for (const [url, label] of [['/admin', t.admin.nav.overview], ['/admin/pengajuan', t.admin.nav.apps], ['/admin/berita', t.admin.nav.news], ['/admin/pengurus', t.admin.nav.leadership], ['/admin/pengaturan', t.admin.nav.settings]]) { %>
+      <% const current = currentPath === url ? 'page' : url !== '/admin' && currentPath.startsWith(`${url}/`) ? 'location' : null; %>
+      <a href="<%= url %>"<% if (current) { %> aria-current="<%= current %>"<% } %>><%= label %></a>
+    <% } %>
+    <form action="/admin/keluar" method="post">
+      <button type="submit">
+        <%= t.admin.nav.logout %>
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v12h4m2-6h7m-3-3 3 3-3 3"/></svg>
+      </button>
+    </form>
+  </nav>
+</dialog>

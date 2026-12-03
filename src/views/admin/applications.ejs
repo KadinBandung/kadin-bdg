@@ -1,0 +1,37 @@
+<% if (!listFragment) { %><%- include('../partials/head', { adminList: { heading: t.admin.appsTitle, searchLabel: t.admin.searchApplicants } }) %><% } %>
+<main id="isi" class="shell inner-content admin-content admin-list-content">
+  <% if (!applications.length) { %>
+    <p class="admin-empty"><%= filters.search || filters.status ? t.admin.noMatches : t.admin.noApps %></p>
+  <% } else { %>
+    <ul class="application-queue">
+      <% for (const item of applications) { %>
+        <li>
+          <strong id="applicant-<%= item.id %>"><%= item.full_name %></strong>
+          <div class="application-actions">
+            <% if (item.decision) { %>
+              <span class="admin-list-status application-decision" data-status="<%= item.decision %>"><%= t.forms.statuses[item.decision] %></span>
+            <% } else { %>
+              <form action="/admin/pengajuan/<%= item.id %>/keputusan" method="post">
+                <button class="button button--outline application-approve" type="submit" name="decision" value="Disetujui" aria-describedby="applicant-<%= item.id %>"><%= t.admin.applicationApprove %></button>
+                <button class="button button--outline application-reject" type="submit" name="decision" value="Ditolak" aria-describedby="applicant-<%= item.id %>"><%= t.admin.applicationReject %></button>
+              </form>
+            <% } %>
+            <a href="/admin/pengajuan/<%= item.id %>" class="button button--outline" aria-describedby="applicant-<%= item.id %>" data-application-detail><%= t.admin.applicationDetail %></a>
+          </div>
+        </li>
+      <% } %>
+    </ul>
+  <% } %>
+</main>
+<% if (!listFragment) { %>
+  <dialog class="application-dialog" id="application-dialog" aria-labelledby="application-dialog-title">
+    <div class="dialog-heading">
+      <h2 id="application-dialog-title"><%= t.admin.detailTitle %></h2>
+      <form method="dialog"><button class="button button--outline" type="submit"><%= t.dialog.close %></button></form>
+    </div>
+    <div data-application-content>
+      <p role="status"><%= t.admin.applicationLoading %></p>
+    </div>
+  </dialog>
+  <%- include('../partials/foot') %>
+<% } %>

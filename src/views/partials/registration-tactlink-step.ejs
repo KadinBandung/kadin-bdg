@@ -1,0 +1,41 @@
+<% const copy = t.forms.tactlink; %>
+<fieldset class="registration-tactlink" data-step="2">
+  <legend><%= copy.legend %></legend>
+  <div class="registration-tactlink-download">
+    <h2>
+      <img src="/assets/media/logo-tactlink.png" width="492" height="454" alt="" loading="lazy" decoding="async">
+      <%= copy.download %>
+    </h2>
+    <div class="registration-store-links">
+      <a class="button button--outline" href="https://apps.apple.com/id/app/tactlink/id1469516661" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M11 18h2"/></svg>
+        <span>App Store</span>
+      </a>
+      <a class="button button--outline" href="https://play.google.com/store/apps/details?id=com.tactlink.app" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5 19 12 7 19.5z"/></svg>
+        <span>Google Play</span>
+      </a>
+    </div>
+  </div>
+  <div class="registration-tactlink-guide">
+    <h2><%= copy.guide %></h2>
+    <div class="registration-tactlink-player-frame">
+      <div class="registration-tactlink-videos">
+        <% for (const [index, id] of ['v7jOZ2_Igu8', 'DJ1zPGb8YTM', 'jsNUHQI1EF4'].entries()) { %>
+          <% const video = embed(`https://youtu.be/${id}`); %>
+          <a href="<%= video.source %>" data-tactlink-video="<%= video.src %>" target="_blank" rel="noopener"><%= copy.videos[index] %></a>
+        <% } %>
+      </div>
+      <iframe class="registration-tactlink-player" title="<%= copy.guide %>" allowfullscreen hidden></iframe>
+    </div>
+  </div>
+  <div class="registration-tactlink-upload">
+    <label>
+      <%= copy.qrLabel %>
+      <input type="file" name="tactlinkQr" accept="image/jpeg,image/png" required aria-describedby="tactlink-qr-hint" data-qr-limit="<%= registrationQrLimit %>" data-qr-size-error="<%= copy.qrTooLarge %>">
+    </label>
+    <p class="form-hint" id="tactlink-qr-hint"><%= copy.qrHint %></p>
+    <p class="form-error" role="alert" data-qr-error hidden></p>
+    <img class="registration-tactlink-preview" data-qr-preview alt="<%= copy.qrLabel %>" hidden>
+  </div>
+</fieldset>

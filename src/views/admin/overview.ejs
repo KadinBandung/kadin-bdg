@@ -1,0 +1,29 @@
+<%- include('../partials/head') %>
+<% const number = new Intl.NumberFormat(lang); %>
+<main id="isi" class="shell inner-content admin-content">
+  <header class="admin-page-heading"><h1><%= title %></h1></header>
+  <div class="overview-grid">
+    <section class="overview-panel">
+      <h2><a href="/admin/pengajuan">
+        <%- include('../partials/facade-mark', { icon: 'status' }) %>
+        <span><%= t.admin.nav.apps %></span>
+      </a></h2>
+      <dl class="overview-stats">
+        <% for (const [status, label] of Object.entries(t.admin.overviewStatuses)) { %>
+          <div><dt><%= label %></dt><dd><%= number.format(applicationCounts[status] ?? 0) %></dd></div>
+        <% } %>
+      </dl>
+    </section>
+    <section class="overview-panel overview-panel--news">
+      <h2><a href="/admin/berita">
+        <%- include('../partials/facade-mark', { icon: 'news' }) %>
+        <span><%= t.admin.nav.news %></span>
+      </a></h2>
+      <dl class="overview-stats">
+        <div><dt><%= t.admin.published %></dt><dd><%= number.format(newsTotals.published) %></dd></div>
+        <div><dt><%= t.admin.draft %></dt><dd><%= number.format(newsTotals.draft) %></dd></div>
+      </dl>
+    </section>
+  </div>
+</main>
+<%- include('../partials/foot') %>

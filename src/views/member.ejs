@@ -1,0 +1,38 @@
+<%- include('partials/head') %>
+<% const status = application?.decision ?? application?.status; %>
+<main id="isi" class="shell inner-content form-page">
+  <div class="form-intro"><p class="eyebrow"><%= t.join.eyebrow %></p><h1><span class="line-mask"><span class="line-inner"><%= t.forms.myAppHeading %></span></span></h1></div>
+  <% if (!application) { %>
+    <section class="data-form member-empty" aria-label="<%= t.forms.appStatusAria %>">
+      <p><%= t.forms.noApplication %></p>
+      <div class="actions"><a class="button button--primary" href="/daftar"><%= t.joinCta %></a></div>
+    </section>
+  <% } else { %>
+  <section class="data-form" aria-label="<%= t.forms.appStatusAria %>">
+    <p class="status"><span data-rough="bracket"><%= t.forms.statuses[status] || status %></span></p>
+    <% if (status === 'Diterima') { %><p><%= t.forms.appReceivedNote %></p><% } %>
+    <% if (application.review_note && !application.decision && status !== 'Diterima') { %><p class="review-note"><%= application.review_note %></p><% } %>
+    <dl class="receipt"><div><dt><%= t.forms.typeLabel %></dt><dd><%= t.forms.types[application.type] || application.type %></dd></div><div><dt><%= t.forms.fullName %></dt><dd><%= application.full_name %></dd></div><div><dt><%= t.forms.phone %></dt><dd><%= application.phone %></dd></div><div><dt><%= t.forms.email %></dt><dd><%= application.email %></dd></div></dl>
+    <% if (status === 'Perlu Perbaikan') { %>
+      <details class="edit-details" <%= error ? 'open' : '' %>><summary><%= t.forms.fixAction %></summary><form method="post" action="/akun/perbaiki" data-register>
+        <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+        <fieldset data-step="0"><legend><%= t.forms.fixLegend %></legend>
+          <label><%= t.forms.typeLabel %><select name="type" required><% for (const type of types) { %><option value="<%= type %>" <%= type === application.type ? 'selected' : '' %>><%= t.forms.types[type] || type %></option><% } %></select></label>
+          <label><%= t.forms.fullName %><input name="fullName" autocomplete="name" required maxlength="120" value="<%= application.full_name %>"></label>
+          <label><%= t.forms.phone %><input name="phone" type="tel" autocomplete="tel" required maxlength="26" value="<%= application.phone %>"></label>
+        </fieldset>
+        <fieldset data-step="1" data-summary hidden><legend><%= t.forms.fixReviewLegend %></legend><dl class="receipt"><div><dt><%= t.forms.typeLabel %></dt><dd data-value="type"></dd></div><div><dt><%= t.forms.fullName %></dt><dd data-value="fullName"></dd></div><div><dt><%= t.forms.phone %></dt><dd data-value="phone"></dd></div></dl></fieldset>
+        <div class="actions">
+          <button class="facade-control facade-control--back" type="button" data-back hidden>
+            <%- include('partials/facade-mark', { icon: 'back' }) %>
+            <span><%= t.forms.change %></span>
+          </button>
+          <button class="button button--primary" type="button" data-next hidden><%= t.forms.fixCheckBtn %></button>
+          <button class="button button--primary" type="submit"><%= t.forms.fixSubmitBtn %></button>
+        </div>
+      </form></details>
+    <% } %>
+  </section>
+  <% } %>
+</main>
+<%- include('partials/foot') %>

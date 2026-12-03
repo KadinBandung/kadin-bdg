@@ -1,0 +1,20 @@
+<div class="shell admin-content admin-list-tools">
+  <div class="admin-page-heading">
+    <h1><%= listTools.heading %></h1>
+    <% if (listTools.createPost) { %><a href="/admin/berita/baru" class="button button--primary"><%= t.admin.createPost %></a><% } %>
+  </div>
+  <form class="admin-list-filters" role="search" method="get" action="<%= path %>">
+    <div class="admin-list-search">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+      <input type="search" name="q" aria-label="<%= listTools.searchLabel %>" placeholder="<%= listTools.searchLabel %>" value="<%= filters.search %>" maxlength="<%= filters.searchLimit %>">
+      <button type="submit"><%= t.admin.searchAction %></button>
+    </div>
+    <select name="status" aria-label="<%= t.admin.status %>">
+      <option value=""><%= t.admin.allStatuses %></option>
+      <% for (const [value, label] of Object.entries(filters.statuses)) { %>
+        <option value="<%= value %>"<%= filters.status === value ? ' selected' : '' %>><%= label %></option>
+      <% } %>
+    </select>
+  </form>
+  <p class="form-error admin-search-error" role="status" hidden><%= t.admin.searchError %></p>
+</div>

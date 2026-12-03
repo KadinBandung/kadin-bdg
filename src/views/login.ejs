@@ -1,0 +1,14 @@
+<%- include('partials/head') %>
+<main id="isi" class="shell inner-content form-page admin-content">
+  <div class="form-intro">
+    <h1><span class="line-mask"><span class="line-inner"><%= title %>.</span></span></h1>
+    <p class="section-description"><%= t.forms.loginAdminDesc %></p>
+  </div>
+  <form class="data-form" method="post" action="/admin/masuk">
+    <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+    <label><%= t.forms.email %><input type="email" name="email" autocomplete="username" value="<%= email %>" required maxlength="254"></label>
+    <%- include('partials/password-field', { name: 'password', label: t.forms.password, autocomplete: 'current-password', hint: null }) %>
+    <button class="button button--ink" type="submit"><%= t.forms.loginSubmit %></button>
+  </form>
+</main>
+<%- include('partials/foot') %>

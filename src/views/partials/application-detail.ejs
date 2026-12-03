@@ -1,0 +1,26 @@
+<% const status = application.decision ?? application.status; %>
+<div class="application-detail">
+  <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+  <div class="application-detail__heading">
+    <h2><%= application.full_name %></h2>
+    <span class="admin-list-status" data-status="<%= status %>"><%= t.forms.statuses[status] || status %></span>
+  </div>
+  <dl class="application-fields">
+    <div><dt><%= t.forms.typeLabel %></dt><dd><%= t.forms.types[application.type] || application.type %></dd></div>
+    <div><dt><%= t.forms.phone %></dt><dd><%= application.phone %></dd></div>
+    <div><dt><%= t.forms.email %></dt><dd><%= application.email %></dd></div>
+    <div><dt><%= t.admin.applicationSubmitted %></dt><dd><time datetime="<%= application.consent_at %>"><%= date(application.consent_at) %></time></dd></div>
+    <div><dt><%= t.admin.applicationConsent %></dt><dd><%= t.admin.applicationConsented %></dd></div>
+    <% if (application.review_note) { %><div><dt><%= t.admin.reviewNoteLabel %></dt><dd><%= application.review_note %></dd></div><% } %>
+    <% if (application.has_tactlink_qr) { %>
+      <div><dt><%= t.forms.tactlink.qrLabel %></dt><dd><a class="inline-button" href="/admin/pengajuan/<%= application.id %>/tactlink-qr" target="_blank" rel="noopener"><%= t.admin.viewTactlinkQr %></a></dd></div>
+    <% } %>
+  </dl>
+  <details class="delete-action">
+    <summary class="button button--outline"><%= t.admin.applicationDelete %></summary>
+    <form method="post" action="/admin/pengajuan/<%= application.id %>/hapus">
+      <p><%= t.admin.applicationDeleteWarning %></p>
+      <button class="button button--outline" type="submit" name="confirmation" value="delete"><%= t.admin.applicationDeleteConfirm %></button>
+    </form>
+  </details>
+</div>

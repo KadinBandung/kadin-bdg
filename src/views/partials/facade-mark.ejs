@@ -1,0 +1,17 @@
+<%
+  const marks = {
+    back: 'M23 16H9m6-6-6 6 6 6',
+    status: 'M10 8h8l4 4v12H10zM18 8v4h4m-9 6 2 2 4-4',
+    news: 'M8 9h16v14H8zM11 12h4v4h-4zM18 12h3m-3 4h3m-10 4h10',
+    login: 'M17 9h6v14h-6m-8-7h11m-4-4 4 4-4 4',
+    home: 'm8 15 8-7 8 7m-14-1v9h12v-9m-8 9v-5h4v5',
+    external: 'M18 8h6v6m0-6-9 9m0-7H9v13h13v-6',
+  };
+%>
+<svg class="facade-mark" viewBox="0 0 38 32" width="38" height="32" fill="none" aria-hidden="true">
+  <path d="M7 0h23l8 32H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7Z" fill="var(--ink)"/>
+  <path d="m29.1 2 2.3 9.3" stroke="var(--blue)" stroke-width="2.3"/>
+  <path d="m31.4 11.3 2.4 9.4" stroke="var(--sky)" stroke-width="2.3"/>
+  <path d="m33.8 20.7 2.3 9.3" stroke="var(--gold)" stroke-width="2.3"/>
+  <path class="facade-mark-symbol" d="<%= marks[icon] %>" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

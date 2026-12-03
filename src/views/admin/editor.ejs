@@ -1,0 +1,90 @@
+<%- include('../partials/head') %>
+<%
+  const number = new Intl.NumberFormat(lang);
+  const titleLength = article.title?.length ?? 0;
+  const bodyLength = article.body?.length ?? 0;
+%>
+<main id="isi" class="shell inner-content admin-content">
+  <header class="admin-page-heading">
+    <div class="actions">
+      <h1><%= title %></h1>
+      <% if (article.id) { %>
+        <span class="admin-list-status" data-status="<%= article.published_at ? 'published' : 'draft' %>"><%= article.published_at ? t.admin.published : t.admin.draft %></span>
+      <% } %>
+    </div>
+    <a class="facade-control facade-control--back" href="/admin/berita" data-page-back="admin" rel="noreferrer">
+      <%- include('../partials/facade-mark', { icon: 'back' }) %>
+      <span><%= t.messages.backLabel %></span>
+    </a>
+  </header>
+  <form class="post-editor" id="post-editor" action="/admin/berita/<%= article.id ?? 'baru' %>" method="post" enctype="multipart/form-data" data-length-error="<%= t.admin.postLengthError %>">
+    <% if (error) { %><p class="form-error" role="alert"><%= error %></p><% } %>
+    <div class="data-form post-editor__writing">
+      <div class="post-editor__field">
+        <div class="post-editor__field-head">
+          <label for="post-title"><%= t.admin.postTitleLabel %></label>
+          <span class="post-editor__count" id="post-title-count"<% if (titleLength > postLimits.title) { %> data-over-limit<% } %>><%= number.format(titleLength) %> / <%= number.format(postLimits.title) %></span>
+        </div>
+        <input id="post-title" name="title" maxlength="<%= postLimits.title %>" aria-describedby="post-title-count" data-character-count="post-title-count" required value="<%= article.title ?? '' %>">
+      </div>
+      <div class="post-editor__field">
+        <div class="post-editor__field-head">
+          <label for="post-body"><%= t.admin.postBodyLabel %></label>
+          <span class="post-editor__count" id="post-body-count"<% if (bodyLength > postLimits.body) { %> data-over-limit<% } %>><%= number.format(bodyLength) %> / <%= number.format(postLimits.body) %></span>
+        </div>
+        <textarea id="post-body" name="body" rows="10" maxlength="<%= postLimits.body %>" aria-describedby="post-body-count" data-character-count="post-body-count" required><%= article.body ?? '' %></textarea>
+      </div>
+    </div>
+    <section class="data-form post-editor__media" aria-labelledby="post-media-heading">
+      <h2 id="post-media-heading"><%= t.admin.postMediaHeading %></h2>
+      <label>
+        <%= t.admin.postMediaLabel %>
+        <input name="media" type="url" maxlength="450" value="<%= article.media_url ?? '' %>">
+      </label>
+      <label>
+        <%= t.admin.postStyleLabel %>
+        <select name="style">
+          <% for (const style of styles) { %><option value="<%= style %>" <%= style === article.featured_style ? 'selected' : '' %>><%= t.admin.styles[style] %></option><% } %>
+        </select>
+      </label>
+      <% if (article.has_cover_upload) { %>
+        <img class="post-editor__cover" src="/admin/berita/<%= article.id %>/cover" alt="<%= t.admin.postSavedCover %>">
+        <label class="check">
+          <input type="checkbox" name="remove_cover" value="yes">
+          <span><%= t.admin.postRemoveCover %></span>
+        </label>
+      <% } %>
+      <label for="editor-cover-url"><%= t.admin.postCoverLabel %>
+        <input id="editor-cover-url" name="cover" type="url" maxlength="2048" aria-describedby="post-cover-hint" value="<%= article.external_cover_url ?? '' %>">
+      </label>
+      <p class="form-hint post-editor__hint" id="post-cover-hint"><%= t.admin.postCoverHint %></p>
+      <label for="editor-cover-file"><%= t.admin.postUploadLabel %>
+        <input id="editor-cover-file" name="cover_file" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="post-upload-hint post-upload-error" data-cover-limit="<%= coverUploadLimit %>" data-cover-size-error="<%= t.admin.postUploadSizeError %>">
+      </label>
+      <p class="form-hint post-editor__hint" id="post-upload-hint"><%= t.admin.postUploadHint %></p>
+      <p class="post-editor__upload-error" id="post-upload-error" aria-live="polite"></p>
+    </section>
+  </form>
+  <% const canPublish = article.id && !article.published_at; %>
+  <div class="post-editor-actions">
+    <div class="actions post-editor-actions__submit">
+      <% if (article.id) { %><a class="button button--outline" href="/admin/berita/<%= article.id %>/pratinjau"><%= t.admin.previewArticle %></a><% } %>
+      <button type="submit" form="post-editor" class="button <%= canPublish ? 'button--outline' : 'button--primary' %>"><%= article.published_at ? t.admin.saveChanges : t.admin.saveDraft %></button>
+      <% if (canPublish) { %>
+        <form action="/admin/berita/<%= article.id %>/terbit" method="post">
+          <button type="submit" class="button button--primary"><%= t.admin.publish %></button>
+        </form>
+      <% } %>
+    </div>
+    <% if (article.id) { %>
+      <details class="delete-action">
+        <summary class="button button--outline"><%= t.admin.deletePost %></summary>
+        <form action="/admin/berita/<%= article.id %>/hapus" method="post">
+          <p><%= t.admin.deletePostWarning %></p>
+          <button class="button button--outline" type="submit" name="confirmation" value="delete"><%= t.admin.deletePostConfirm %></button>
+        </form>
+      </details>
+    <% } %>
+  </div>
+</main>
+<%- include('../partials/foot') %>

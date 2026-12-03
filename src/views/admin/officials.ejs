@@ -1,0 +1,50 @@
+<%- include('../partials/head') %>
+<main id="isi" class="shell inner-content admin-content">
+  <header class="admin-page-heading"><h1><%= t.admin.leadershipHeading %></h1></header>
+  <div class="admin-leadership-grid">
+    <div class="admin-periods">
+      <% for (const period of periods) { %>
+        <section class="period-section">
+          <div class="section-heading">
+            <h2><%= period.start_year %>–<%= period.end_year %></h2>
+            <% if (period.id === active) { %>
+              <span class="status"><%= t.admin.activeTerm %></span>
+            <% } else { %>
+              <form method="post" action="/admin/pengurus/aktif">
+                <input type="hidden" name="period" value="<%= period.id %>">
+                <button type="submit" class="button button--outline"><%= t.admin.activateTerm %></button>
+              </form>
+            <% } %>
+          </div>
+          <% for (const person of [...officials.filter(person => person.period_id === period.id), {}]) { %>
+            <details class="edit-details">
+              <summary>
+                <span><%= person.name || t.admin.addOfficial %><% if (person.title) { %><small><%= person.title %></small><% } %></span>
+              </summary>
+              <form class="data-form" method="post" action="/admin/pengurus/orang">
+                <input type="hidden" name="period" value="<%= period.id %>">
+                <% if (person.id) { %><input type="hidden" name="id" value="<%= person.id %>"><% } %>
+                <div class="input-pair">
+                  <label><%= t.admin.nameLabel %><input name="name" maxlength="100" required value="<%= person.name ?? '' %>"></label>
+                  <label><%= t.admin.roleLabel %><input name="title" maxlength="100" required value="<%= person.title ?? '' %>"></label>
+                </div>
+                <label><%= t.admin.divisionLabel %><input name="division" maxlength="100" required value="<%= person.division ?? '' %>"></label>
+                <label><%= t.admin.igLabel %><input name="instagram" type="url" maxlength="300" value="<%= person.instagram ?? '' %>"></label>
+                <button type="submit" class="button button--primary"><%= t.admin.saveOfficial %></button>
+              </form>
+            </details>
+          <% } %>
+        </section>
+      <% } %>
+    </div>
+    <form class="data-form" action="/admin/pengurus/periode" method="post">
+      <h2><%= t.admin.addTerm %></h2>
+      <div class="input-pair">
+        <label><%= t.admin.startYear %><input type="number" name="start" min="1900" max="2200" required></label>
+        <label><%= t.admin.endYear %><input type="number" name="end" min="1900" max="2200" required></label>
+      </div>
+      <button type="submit" class="button button--primary"><%= t.admin.addTermBtn %></button>
+    </form>
+  </div>
+</main>
+<%- include('../partials/foot') %>

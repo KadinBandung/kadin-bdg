@@ -1,0 +1,55 @@
+<div class="scene-seam scene-seam--<%= variant %>" aria-hidden="true">
+  <% if (variant === 'hero-about') { %>
+    <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
+      <path d="M0 84V56H330L376 38H596L640 20H800L844 38H1064L1110 56H1440V84Z" fill="var(--canvas)"/>
+      <path d="M0 56H330L376 38H596L640 20H800L844 38H1064L1110 56H1440" fill="none" stroke="var(--ink)" stroke-opacity="0.16" stroke-width="1.5"/>
+      <path d="M596 38L640 20H800L844 38" fill="none" stroke="var(--blue-ink)" stroke-opacity="0.6" stroke-width="2.2"/>
+      <path d="M640 20H800" fill="none" stroke="var(--gold)" stroke-width="2.5"/>
+      <g transform="translate(720 34)">
+        <polygon points="-28,6 -16,-6 -4,-6 -16,6" fill="var(--blue-ink)"/>
+        <polygon points="-10,6 2,-6 14,-6 2,6" fill="var(--blue-ink)"/>
+        <polygon points="8,6 20,-6 32,-6 20,6" fill="var(--gold)"/>
+      </g>
+    </svg>
+  <% } else if (variant === 'about-leadership') { %>
+    <svg viewBox="0 0 1440 88" preserveAspectRatio="none">
+      <path d="M0 88V52H260L304 34H554L616 14H824L886 34H1136L1180 52H1440V88Z" fill="var(--warm-surface)"/>
+      <path d="M0 52H260L304 34H554L616 14H824L886 34H1136L1180 52H1440" fill="none" stroke="var(--ink)" stroke-opacity="0.14" stroke-width="1.4"/>
+      <path d="M554 34L616 14H824L886 34" fill="none" stroke="var(--gold)" stroke-opacity="0.72" stroke-width="2"/>
+      <path d="M720 4L736 16L720 28L704 16Z" fill="var(--warm-surface)" stroke="var(--gold)" stroke-width="1.6"/>
+      <path d="M720 9L728 16L720 23L712 16Z" fill="var(--gold)"/>
+    </svg>
+  <% } else if (variant === 'leadership-ribbon') { %>
+    <svg viewBox="0 0 1440 28" preserveAspectRatio="none">
+      <path d="M0 28V16H490L520 4H920L950 16H1440V28Z" fill="var(--gold-wash)"/>
+      <path d="M0 16H490L520 4H920L950 16H1440" fill="none" stroke="var(--gold)" stroke-opacity="0.67" stroke-width="1.4"/>
+    </svg>
+  <% } else if (variant === 'ribbon-join') { %>
+    <svg viewBox="0 0 1440 28" preserveAspectRatio="none">
+      <path d="M0 28V12H490L520 24H920L950 12H1440V28Z" fill="var(--warm-surface)"/>
+      <path d="M0 12H490L520 24H920L950 12H1440" fill="none" stroke="var(--ink)" stroke-opacity="0.24" stroke-width="1.4"/>
+    </svg>
+  <% } else if (variant === 'join-news') { %>
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
+      <path d="M0 64V42H500L548 16H892L940 42H1440V64Z" fill="var(--mist)"/>
+      <path d="M0 42H500L548 16H892L940 42H1440" fill="none" stroke="var(--ink)" stroke-opacity="0.16" stroke-width="1.5"/>
+      <path d="M548 16H662" fill="none" stroke="var(--blue-ink)" stroke-width="2.2"/>
+      <path d="M662 16H778" fill="none" stroke="var(--blue-ink)" stroke-width="2.2"/>
+      <path d="M778 16H892" fill="none" stroke="var(--gold)" stroke-width="2.2"/>
+    </svg>
+  <% } else if (variant === 'news-contact') { %>
+    <svg viewBox="0 0 1440 88" preserveAspectRatio="none">
+      <path d="M0 88V62H450L496 42H602L640 22H688L712 8H728L752 22H800L838 42H944L990 62H1440V88Z" fill="var(--sky-surface)"/>
+      <path d="M0 62H450L496 42H602L640 22H688L712 8H728L752 22H800L838 42H944L990 62H1440" fill="none" stroke="var(--ink)" stroke-opacity="0.14" stroke-width="1.5"/>
+      <path d="M640 22H688L712 8H728L752 22H800" fill="none" stroke="var(--gold)" stroke-width="2"/>
+    </svg>
+  <% } else if (variant === 'contact-footer') { %>
+    <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+      <path d="M0 44V26H460L498 10H942L980 26H1440V44Z" fill="var(--footer)"/>
+      <path d="M0 26H460L498 10H942L980 26H1440" fill="none" stroke="var(--ink)" stroke-opacity="0.14" stroke-width="1.3"/>
+      <path d="M560 10H666" fill="none" stroke="var(--blue)" stroke-width="2"/>
+      <path d="M666 10H774" fill="none" stroke="var(--sky)" stroke-width="2"/>
+      <path d="M774 10H880" fill="none" stroke="var(--gold)" stroke-width="2"/>
+    </svg>
+  <% } %>
+</div>

@@ -1,0 +1,17 @@
+<% if (external) { %>
+  <a class="<%= buttonClass %>" href="<%= external.source %>" target="_blank" rel="noopener" data-media="<%= external.src %>" data-provider="<%= external.name %>" data-media-title="<%= mediaTitle %>">
+    <% if (external.name === 'Instagram') { %>
+      <svg class="social-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="2"/>
+        <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/>
+        <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+      </svg>
+    <% } else if (external.name === 'YouTube') { %>
+      <svg class="social-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true">
+        <rect x="2" y="4.5" width="20" height="15" rx="4.2" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M10 9.2L15.8 12L10 14.8V9.2Z" fill="currentColor"/>
+      </svg>
+    <% } %>
+    <span><%= label %></span>
+  </a>
+<% } %>

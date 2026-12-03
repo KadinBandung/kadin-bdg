@@ -1,0 +1,24 @@
+<%- include('../partials/head') %>
+<main id="isi" class="shell inner-content admin-content">
+  <header class="admin-page-heading"><h1><%= t.admin.settingsTitle %></h1></header>
+  <form class="data-form admin-settings-form" method="post" action="/admin/pengaturan">
+    <label class="switch-row">
+      <span><%= t.admin.tactlinkToggle %></span>
+      <input type="checkbox" role="switch" name="tactlink" aria-describedby="tactlink-note" <%= credit ? 'checked' : '' %>>
+    </label>
+    <p class="admin-setting-note" id="tactlink-note"><%= t.admin.tactlinkNote %></p>
+    <label class="switch-row">
+      <span><%= t.admin.tactlinkRegistrationToggle %></span>
+      <input type="checkbox" role="switch" name="tactlink_registration" aria-describedby="tactlink-registration-note" <%= registrationTactlink ? 'checked' : '' %>>
+    </label>
+    <p class="admin-setting-note" id="tactlink-registration-note"><%= t.admin.tactlinkRegistrationNote %></p>
+    <div class="actions">
+      <button class="button button--primary" type="submit"><%= t.admin.saveSettings %></button>
+      <a class="facade-control" href="/">
+        <%- include('../partials/facade-mark', { icon: 'home' }) %>
+        <span><%= t.admin.viewHome %></span>
+      </a>
+    </div>
+  </form>
+</main>
+<%- include('../partials/foot') %>

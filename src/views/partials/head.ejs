@@ -1,0 +1,147 @@
+<%
+  const ui = typeof t !== 'undefined' ? t : null;
+  const activeLang = typeof lang !== 'undefined' ? lang : 'id';
+  const currentPath = typeof path !== 'undefined' ? path : '/';
+  const pageTitle = typeof title !== 'undefined' ? title : (ui ? ui.siteName : 'KADIN Kota Bandung');
+  const siteName = ui ? ui.siteName : 'KADIN Kota Bandung';
+  const encodedNext = encodeURIComponent(currentPath || '/');
+  const isAdminPage = typeof adminPage !== 'undefined' && adminPage;
+  const adminShell = isAdminPage && typeof user !== 'undefined' && user?.role === 'admin';
+  const listTools = adminShell && typeof adminList !== 'undefined' && adminList;
+%>
+<!doctype html>
+<html lang="<%= activeLang %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f5f9">
+  <meta name="description" content="<%= ui ? ui.metaDescription : 'Informasi KADIN Kota Bandung, kepengurusan, berita, dan pendaftaran anggota baru.' %>">
+  <title><%= pageTitle === siteName ? pageTitle : `${pageTitle} | ${siteName}` %></title>
+  <link rel="icon" href="/assets/media/favicon-kadin.png" type="image/png" sizes="64x64">
+  <link rel="stylesheet" href="/assets/style.css?v=52">
+  <% if (currentPath === '/') { %><link rel="stylesheet" href="/lenis.css"><% } %>
+  <script type="module" src="/assets/site.js?v=25"></script>
+</head>
+<body class="<%= currentPath === '/' ? 'home-page' : 'inner-page' %>">
+<a class="skip-link" href="#isi"><%= ui ? ui.skipLink : 'Lewati ke isi' %></a>
+<header class="site-header<%= isAdminPage ? ' site-header--admin' : '' %><%= listTools ? ' site-header--admin-list' : '' %>">
+  <div class="shell header-crown">
+    <div class="header-backdrop" aria-hidden="true">
+      <svg class="header-canopy-svg" viewBox="0 0 1320 90" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="hdrSurface" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--surface)" stop-opacity="0.98"/>
+            <stop offset="100%" stop-color="var(--canvas)" stop-opacity="0.96"/>
+          </linearGradient>
+          <linearGradient id="hdrPrianganShade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--blue-ink)" stop-opacity="0.055"/>
+            <stop offset="100%" stop-color="var(--blue-ink)" stop-opacity="0.015"/>
+          </linearGradient>
+          <clipPath id="hdrCanopyClip">
+            <path d="M 28 2 H 1292 A 26 26 0 0 1 1318 28 V 48 A 24 24 0 0 1 1294 72 H 790 C 742 72 722 87 660 87 C 598 87 578 72 530 72 H 26 A 24 24 0 0 1 2 48 V 28 A 26 26 0 0 1 28 2 Z"/>
+          </clipPath>
+          <linearGradient id="hdrRimFade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--blue-ink)" stop-opacity="0"/>
+            <stop offset="28%" stop-color="var(--blue-ink)" stop-opacity="0.18"/>
+            <stop offset="44%" stop-color="var(--blue-ink)" stop-opacity="0.85"/>
+            <stop offset="50%" stop-color="var(--blue-ink)" stop-opacity="0.9"/>
+            <stop offset="56%" stop-color="var(--gold)" stop-opacity="0.95"/>
+            <stop offset="72%" stop-color="var(--blue-ink)" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="var(--blue-ink)" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path
+          d="M 28 2 H 1292 A 26 26 0 0 1 1318 28 V 48 A 24 24 0 0 1 1294 72 H 790 C 742 72 722 87 660 87 C 598 87 578 72 530 72 H 26 A 24 24 0 0 1 2 48 V 28 A 26 26 0 0 1 28 2 Z"
+          fill="url(#hdrSurface)"
+          stroke="var(--ink)"
+          stroke-opacity="0.11"
+          stroke-width="1.2"
+        />
+        <path
+          d="M 380 87 V 64 C 448 64 494 48 544 45 C 588 42 612 31 638 30 L 682 30 C 708 31 732 42 776 45 C 826 48 872 64 940 64 V 87 Z"
+          fill="url(#hdrPrianganShade)"
+          clip-path="url(#hdrCanopyClip)"
+        />
+        <path
+          d="M 180 72 H 530 C 578 72 598 87 660 87 C 722 87 742 72 790 72 H 1140"
+          fill="none"
+          stroke="url(#hdrRimFade)"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+      <div class="header-relief"></div>
+    </div>
+
+    <div class="site-header__inner">
+      <div class="head-start">
+        <% if (adminShell) { %><%- include('admin') %><% } %>
+        <a class="brand" href="<%= adminShell ? '/admin' : '/' %>" aria-label="<%= adminShell ? (ui ? ui.adminBrandLabel : 'Dasbor Sekretariat KADIN Kota Bandung') : (ui ? ui.publicBrandLabel : 'Beranda KADIN Kota Bandung') %>">
+          <span class="brand-rule" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-text">
+            <span class="brand-main"><%= ui ? ui.brandMain : 'KADIN' %></span>
+            <small class="brand-sub"><%= ui ? ui.brandSub : 'Kota Bandung' %></small>
+          </span>
+        </a>
+      </div>
+
+      <div class="header-heritage" aria-hidden="true">
+        <div class="header-emblem">
+          <img class="header-emblem-logo" src="/assets/media/lambang-kadin-nobg.png" width="359" height="366" alt="" decoding="async">
+        </div>
+      </div>
+
+      <div class="head-meta">
+        <details class="lang-dropdown" data-lang-dropdown>
+          <summary aria-label="<%= ui ? ui.switchToLabel : 'Pilih bahasa' %>">
+            <% if (activeLang === 'en') { %>
+              <svg class="flag-icon" viewBox="0 0 24 16" width="18" height="12" aria-hidden="true">
+                <rect width="24" height="16" rx="2" fill="#012169"/>
+                <path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/>
+                <path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4"/>
+                <path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="4.5"/>
+                <path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.4"/>
+              </svg>
+              <span>EN</span>
+            <% } else { %>
+              <svg class="flag-icon" viewBox="0 0 24 16" width="18" height="12" aria-hidden="true">
+                <rect width="24" height="8" fill="#CE1126"/>
+                <rect y="8" width="24" height="8" fill="var(--surface)"/>
+              </svg>
+              <span>ID</span>
+            <% } %>
+            <span class="lang-caret" aria-hidden="true">▾</span>
+          </summary>
+          <div class="lang-menu" role="menu">
+            <a href="/bahasa?lang=id&next=<%= encodedNext %>" role="menuitem" <%= activeLang === 'id' ? 'aria-current=true' : '' %>>
+              <svg class="flag-icon" viewBox="0 0 24 16" width="18" height="12" aria-hidden="true">
+                <rect width="24" height="8" fill="#CE1126"/>
+                <rect y="8" width="24" height="8" fill="var(--surface)"/>
+              </svg>
+              <span>Indonesia (ID)</span>
+            </a>
+            <a href="/bahasa?lang=en&next=<%= encodedNext %>" role="menuitem" <%= activeLang === 'en' ? 'aria-current=true' : '' %>>
+              <svg class="flag-icon" viewBox="0 0 24 16" width="18" height="12" aria-hidden="true">
+                <rect width="24" height="16" rx="2" fill="#012169"/>
+                <path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/>
+                <path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.4"/>
+                <path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="4.5"/>
+                <path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.4"/>
+              </svg>
+              <span>English (EN)</span>
+            </a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+  <% if (listTools) { %><%- include('admin-list-tools', { listTools }) %><% } %>
+</header>
+<% if (typeof backHref === 'string' && backHref) { %>
+  <div class="shell page-back-bar">
+    <a class="facade-control facade-control--back" href="<%= backHref %>" data-page-back="public" rel="noreferrer">
+      <%- include('facade-mark', { icon: 'back' }) %>
+      <span><%= ui ? ui.messages.backLabel : 'Kembali' %></span>
+    </a>
+  </div>
+<% } %>
