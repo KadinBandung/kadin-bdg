@@ -20,7 +20,8 @@
   <link rel="icon" href="/assets/media/favicon-kadin.png" type="image/png" sizes="64x64">
   <link rel="stylesheet" href="/assets/style.css?v=52">
   <% if (currentPath === '/') { %><link rel="stylesheet" href="/lenis.css"><% } %>
-  <script type="module" src="/assets/site.js?v=25"></script>
+  <script type="module" src="/assets/site.js?v=26"></script>
+  <% if (typeof vercelAnalytics !== 'undefined' && vercelAnalytics) { %><script defer src="/_vercel/insights/script.js"></script><% } %>
 </head>
 <body class="<%= currentPath === '/' ? 'home-page' : 'inner-page' %>">
 <a class="skip-link" href="#isi"><%= ui ? ui.skipLink : 'Lewati ke isi' %></a>

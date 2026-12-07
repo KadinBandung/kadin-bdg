@@ -100,7 +100,7 @@ test('Member review, news publishing, leadership switch and TACTLINK persistence
     child.stderr.on('data', (chunk) => {
       logs += chunk.toString()
     })
-    for (let attempt = 0; attempt < 40; attempt++) {
+    for (let attempt = 0; attempt < 100; attempt++) {
       try {
         if ((await fetch(base)).ok) return
       } catch {}

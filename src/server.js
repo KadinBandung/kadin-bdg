@@ -70,6 +70,7 @@ app.use(
     referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
     contentSecurityPolicy: {
       directives: {
+        connectSrc: ["'self'", 'https://vitals.vercel-insights.com'],
         frameSrc: ['https://www.instagram.com', 'https://www.youtube-nocookie.com'],
         imgSrc: ["'self'", 'data:', 'https:'],
         scriptSrc: ["'self'"],
@@ -131,6 +132,7 @@ app.use(async (req, res, next) => {
     user: current?.user,
     credit: settings.some(({ key, value }) => key === 'tactlink' && value === '1'),
     registrationTactlink: settings.some(({ key, value }) => key === 'tactlink_registration' && value === '1'),
+    vercelAnalytics: Boolean(process.env.VERCEL),
     instagram,
     instagramJabar,
     instagramIndo,

@@ -1,5 +1,9 @@
 import { setupNavigation } from './navigation.js?v=2'
 
+window.va = window.va || function (...args) {
+  (window.vaq = window.vaq || []).push(args)
+}
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 const root = document.documentElement
 
