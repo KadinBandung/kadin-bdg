@@ -72,7 +72,8 @@ app.use(
       directives: {
         frameSrc: ['https://www.instagram.com', 'https://www.youtube-nocookie.com'],
         imgSrc: ["'self'", 'data:', 'https:'],
-        scriptSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'"],
+        connectSrc: ["'self'", 'https://vercel.live'],
         styleSrc: ["'self'", roughNotationKeyframes],
         upgradeInsecureRequests: appUrl.startsWith('https:') ? [] : null,
       },
